@@ -18,7 +18,7 @@ export function QuotePreview({ quote }: QuotePreviewProps) {
       <div className="flex items-center justify-between gap-3">
         <Button variant="secondary" className="gap-2" onClick={() => globalThis.print()}>
           <Download className="h-4 w-4" />
-          Download PDF
+          下載／列印 PDF
         </Button>
         <div className="flex h-9 items-center gap-3 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-slate-700">
           <Minus className="h-4 w-4" />
@@ -38,22 +38,22 @@ export function QuotePreview({ quote }: QuotePreviewProps) {
 
         <section className="border-b border-slate-200 py-5 text-xs leading-5">
           <InfoBlock
-            title="To"
+            title="客戶資訊"
             lines={[
-              quote.customer.company,
-              quote.customer.contact,
-              quote.customer.address,
+              quote.customer.company ? `客戶公司：${quote.customer.company}` : "",
+              quote.customer.contact ? `聯絡資訊：${quote.customer.contact}` : "",
+              quote.customer.address ? `客戶地址：${quote.customer.address}` : "",
               quote.customer.taxId ? `統一編號：${quote.customer.taxId}` : "",
-              quote.customer.email,
-              quote.customer.phone
+              quote.customer.email ? `電子信箱：${quote.customer.email}` : "",
+              quote.customer.phone ? `聯絡電話：${quote.customer.phone}` : ""
             ]}
           />
         </section>
 
         <section className="grid grid-cols-3 gap-4 border-b border-slate-200 py-4 text-xs">
-          <Meta label="Issue Date" value={quote.issueDate} />
-          <Meta label="Valid Until" value={quote.validUntil} />
-          <Meta label="Project" value={quote.title} />
+          <Meta label="報價日期" value={quote.issueDate} />
+          <Meta label="有效期限" value={quote.validUntil} />
+          <Meta label="專案名稱" value={quote.title} />
         </section>
 
         <section className="py-5">
@@ -99,7 +99,7 @@ export function QuotePreview({ quote }: QuotePreviewProps) {
 
         <section className="grid gap-6 pt-5 text-xs leading-5 md:grid-cols-2">
           <div>
-            <h3 className="font-black">付款條件 PAYMENT TERMS</h3>
+            <h3 className="font-black">付款條件</h3>
             <p className="mt-2 text-slate-600">{quote.paymentTerms}</p>
             <p className="mt-3 text-slate-600">{quote.notes}</p>
           </div>

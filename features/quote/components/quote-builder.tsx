@@ -29,7 +29,7 @@ export function QuoteBuilder({ quote, onChange }: QuoteBuilderProps) {
         {
           id: `item_${Date.now()}`,
           section: "其他項目",
-          name: "新增項目",
+          name: "",
           description: "",
           quantity: 1,
           unitPrice: 0,
@@ -41,17 +41,17 @@ export function QuoteBuilder({ quote, onChange }: QuoteBuilderProps) {
   return (
     <Card className="p-5">
       <div className="space-y-5">
-        <TextField label="報價標題" value={quote.title} onChange={(value) => updateQuote({ title: value })} />
+        <TextField label="報價標題" placeholder="請輸入報價標題" value={quote.title} onChange={(value) => updateQuote({ title: value })} />
 
         <div className="grid gap-4 md:grid-cols-2">
-          <TextField label="客戶公司" value={quote.customer.company} onChange={(value) => updateCustomer({ company: value })} />
-          <TextField label="客戶聯絡資訊" value={quote.customer.contact} onChange={(value) => updateCustomer({ contact: value })} />
-          <TextField label="客戶地址" value={quote.customer.address} onChange={(value) => updateCustomer({ address: value })} />
-          <TextField label="統一編號" value={quote.customer.taxId ?? ""} onChange={(value) => updateCustomer({ taxId: value })} />
+          <TextField label="客戶公司" placeholder="請輸入客戶公司名稱" value={quote.customer.company} onChange={(value) => updateCustomer({ company: value })} />
+          <TextField label="客戶聯絡資訊" placeholder="請輸入客戶聯絡人姓名或部門" value={quote.customer.contact} onChange={(value) => updateCustomer({ contact: value })} />
+          <TextField label="客戶地址" placeholder="請輸入客戶地址" value={quote.customer.address} onChange={(value) => updateCustomer({ address: value })} />
+          <TextField label="統一編號" placeholder="請輸入統一編號" value={quote.customer.taxId ?? ""} onChange={(value) => updateCustomer({ taxId: value })} />
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
-          <TextField label="報價編號" value={quote.quoteNumber} onChange={(value) => updateQuote({ quoteNumber: value })} />
+          <TextField label="報價編號" placeholder="例如：Q-2026-001" value={quote.quoteNumber} onChange={(value) => updateQuote({ quoteNumber: value })} />
           <DateField label="報價日期" value={quote.issueDate} onChange={(value) => updateQuote({ issueDate: value })} />
           <DateField label="有效期限" value={quote.validUntil} onChange={(value) => updateQuote({ validUntil: value })} />
         </div>
@@ -60,6 +60,7 @@ export function QuoteBuilder({ quote, onChange }: QuoteBuilderProps) {
           <span className="text-sm font-semibold">專案說明 / 備註</span>
           <textarea
             className="mt-2 min-h-24 w-full resize-none rounded-xl border border-slate-200 p-3 text-sm leading-6 outline-none focus:border-blue-500"
+            placeholder="請輸入專案說明或其他備註"
             value={quote.notes}
             onChange={(event) => updateQuote({ notes: event.target.value })}
           />
@@ -68,7 +69,7 @@ export function QuoteBuilder({ quote, onChange }: QuoteBuilderProps) {
         <section>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-bold">報價項目</h2>
-            <span className="text-xs text-slate-500">{quote.items.length} items</span>
+            <span className="text-xs text-slate-500">{quote.items.length} 個項目</span>
           </div>
           <div className="overflow-hidden rounded-xl border border-slate-200">
             <div className="grid grid-cols-[1fr_72px_110px_110px_36px] gap-3 border-b border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-500">
@@ -88,11 +89,13 @@ export function QuoteBuilder({ quote, onChange }: QuoteBuilderProps) {
                   <div className="min-w-0 flex-1">
                     <input
                       className="w-full rounded border border-transparent px-1 text-sm font-semibold outline-none focus:border-blue-300"
+                      placeholder="項目名稱"
                       value={item.name}
                       onChange={(event) => updateItem(item.id, { name: event.target.value })}
                     />
                     <input
                       className="mt-1 w-full rounded border border-transparent px-1 text-xs text-slate-500 outline-none focus:border-blue-300"
+                      placeholder="項目說明（選填）"
                       value={item.description}
                       onChange={(event) => updateItem(item.id, { description: event.target.value })}
                     />
@@ -136,6 +139,7 @@ export function QuoteBuilder({ quote, onChange }: QuoteBuilderProps) {
           <span className="text-sm font-semibold">付款條件</span>
           <textarea
             className="mt-2 min-h-24 w-full resize-none rounded-xl border border-slate-200 p-3 text-sm leading-6 outline-none focus:border-blue-500"
+            placeholder="例如：訂金 30%，驗收後支付尾款 70%"
             value={quote.paymentTerms}
             onChange={(event) => updateQuote({ paymentTerms: event.target.value })}
           />
@@ -145,12 +149,23 @@ export function QuoteBuilder({ quote, onChange }: QuoteBuilderProps) {
   );
 }
 
-function TextField({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
+function TextField({
+  label,
+  placeholder,
+  value,
+  onChange
+}: {
+  label: string;
+  placeholder: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
   return (
     <label className="block">
       <span className="text-xs font-semibold">{label}</span>
       <input
         className="mt-2 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-blue-500"
+        placeholder={placeholder}
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
@@ -165,6 +180,7 @@ function DateField({ label, value, onChange }: { label: string; value: string; o
       <div className="mt-2 flex h-10 items-center rounded-lg border border-slate-200 px-3">
         <input
           className="min-w-0 flex-1 text-sm outline-none"
+          placeholder="YYYY-MM-DD"
           value={value}
           onChange={(event) => onChange(event.target.value)}
         />
