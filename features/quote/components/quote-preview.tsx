@@ -29,29 +29,14 @@ export function QuotePreview({ quote }: QuotePreviewProps) {
 
       <div className="quote-document-stage">
         <Card id="quote-document" className="overflow-hidden p-6">
-        <header className="border-b border-slate-300 pb-5">
-          <div className="flex items-start justify-between gap-6">
-            <div>
-              <p className="text-2xl font-black leading-none tracking-tight">{quote.company.name || "公司名稱"}</p>
-            </div>
-            <div className="text-right">
-              <p className="text-2xl font-black tracking-[0.55em]">報價單</p>
-              <p className="mt-2 text-xs text-slate-500">{quote.quoteNumber}</p>
-            </div>
+        <header className="border-b border-slate-300 pb-5 text-center">
+          <div className="flex flex-col items-center justify-center">
+            <p className="text-2xl font-black tracking-[0.55em]">報價單</p>
+            {quote.quoteNumber ? <p className="mt-2 text-xs text-slate-500">{quote.quoteNumber}</p> : null}
           </div>
         </header>
 
-        <section className="grid gap-6 border-b border-slate-200 py-5 text-xs leading-5 md:grid-cols-2">
-          <InfoBlock
-            title="From"
-            lines={[
-              quote.company.name,
-              quote.company.address,
-              `統一編號：${quote.company.taxId}`,
-              quote.company.email,
-              quote.company.phone
-            ]}
-          />
+        <section className="border-b border-slate-200 py-5 text-xs leading-5">
           <InfoBlock
             title="To"
             lines={[
