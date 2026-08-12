@@ -34,7 +34,31 @@ textarea {
   font: inherit;
 }
 
+.quote-document-stage {
+  width: 100%;
+  overflow: auto;
+  padding: 1px;
+}
+
+#quote-document {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  border-radius: 0;
+}
+
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 210mm;
+    height: 297mm;
+  }
+
   body * {
     visibility: hidden;
   }
@@ -46,8 +70,10 @@ textarea {
 
   #quote-document {
     position: absolute;
-    inset: 0;
-    width: 100%;
+    top: 0;
+    left: 0;
+    width: 210mm;
+    min-height: 297mm;
     box-shadow: none;
     border: 0;
   }

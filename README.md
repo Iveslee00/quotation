@@ -14,11 +14,12 @@
 - 單頁個人用工具
 - Quote builder form，可編輯報價標題、客戶、日期、項目、付款條件
 - Live PDF-like quotation preview
-- 瀏覽器 localStorage 儲存
+- 瀏覽器 localStorage 儲存（每個瀏覽器各自保存，不會上傳）
 - 瀏覽器列印 / 另存 PDF
+- 預覽與列印固定 A4 直式格式
 - Quote calculation utilities
 
-初始資料參考 `wespark報價單.pdf`，包含 WeSpark 專案、項目明細、付款條件與 NT$100,000 報價。
+公開頁面預設為空白報價單。按下「重設」會移除這個瀏覽器保存的草稿並回到空白狀態。
 
 ## Project structure
 
@@ -48,6 +49,7 @@ npm run dev
 
 ```bash
 npm run typecheck
+npm test
 npm run build
 ```
 

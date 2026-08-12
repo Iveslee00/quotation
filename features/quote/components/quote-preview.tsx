@@ -27,14 +27,12 @@ export function QuotePreview({ quote }: QuotePreviewProps) {
         </div>
       </div>
 
-      <Card id="quote-document" className="overflow-hidden p-6">
+      <div className="quote-document-stage">
+        <Card id="quote-document" className="overflow-hidden p-6">
         <header className="border-b border-slate-300 pb-5">
           <div className="flex items-start justify-between gap-6">
             <div>
-              <p className="text-2xl font-black leading-none tracking-tight">WeSpark</p>
-              <p className="text-2xl font-black leading-none tracking-tight">
-                Studio<span className="text-blue-600">.</span>
-              </p>
+              <p className="text-2xl font-black leading-none tracking-tight">{quote.company.name || "公司名稱"}</p>
             </div>
             <div className="text-right">
               <p className="text-2xl font-black tracking-[0.55em]">報價單</p>
@@ -127,7 +125,8 @@ export function QuotePreview({ quote }: QuotePreviewProps) {
             <p className="mt-2 text-slate-500">代表人簽名</p>
           </div>
         </section>
-      </Card>
+        </Card>
+      </div>
     </div>
   );
 }

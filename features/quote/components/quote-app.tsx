@@ -4,14 +4,14 @@ import { useEffect, useState } from "react";
 import { RotateCcw, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Quote } from "@/types/quote";
-import { sampleQuote } from "../data/sample-quote";
+import { createEmptyQuote } from "../data/sample-quote";
 import { QuoteBuilder } from "./quote-builder";
 import { QuotePreview } from "./quote-preview";
 
 const STORAGE_KEY = "quoteflow-personal-quote";
 
 export function QuoteApp() {
-  const [quote, setQuote] = useState<Quote>(sampleQuote);
+  const [quote, setQuote] = useState<Quote>(createEmptyQuote);
 
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -25,7 +25,7 @@ export function QuoteApp() {
   };
 
   const resetQuote = () => {
-    setQuote(sampleQuote);
+    setQuote(createEmptyQuote());
     window.localStorage.removeItem(STORAGE_KEY);
   };
 
