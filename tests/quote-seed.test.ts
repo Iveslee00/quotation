@@ -60,3 +60,13 @@ test("preserves contractor company data when a different contractor field change
   assert.deepEqual(mapCompanyFormPatch({ contact: "李昱汎" }), { contactName: "李昱汎" });
   assert.deepEqual(mapCompanyFormPatch({ company: "WeSpark Studio" }), { name: "WeSpark Studio" });
 });
+
+test("uses native date controls and fits the A4 preview within its available width", () => {
+  const builder = readFileSync("features/quote/components/quote-builder.tsx", "utf8");
+  const styles = readFileSync("app/globals.css", "utf8");
+
+  assert.match(builder, /type="date"/);
+  assert.match(builder, /onInput=/);
+  assert.match(styles, /container-type:\s*inline-size/);
+  assert.match(styles, /100cqw/);
+});

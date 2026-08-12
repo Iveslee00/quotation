@@ -36,13 +36,14 @@ textarea {
 
 .quote-document-stage {
   width: 100%;
-  overflow: auto;
+  overflow: hidden;
   padding: 1px;
+  container-type: inline-size;
 }
 
 #quote-document {
-  width: 210mm;
-  min-height: 297mm;
+  width: min(210mm, 100cqw);
+  min-height: min(297mm, calc(100cqw * 297 / 210));
   margin: 0 auto;
   border-radius: 0;
 }

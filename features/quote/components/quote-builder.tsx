@@ -1,4 +1,4 @@
-import { Calendar, GripVertical, Plus, Trash2 } from "lucide-react";
+import { GripVertical, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/utils/currency";
@@ -107,4 +107,4 @@ function SectionTitle({ title, description }: { title: string; description: stri
 
 function TextField({ label, placeholder, value, onChange }: { label: string; placeholder: string; value: string; onChange: (value: string) => void }) { return <label className="block"><span className="text-xs font-semibold">{label}</span><input className="mt-2 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-blue-500" placeholder={placeholder} value={value} onChange={(event) => onChange(event.target.value)} /></label>; }
 
-function DateField({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) { return <label className="block"><span className="text-xs font-semibold">{label}</span><div className="mt-2 flex h-10 items-center rounded-lg border border-slate-200 px-3"><input className="min-w-0 flex-1 text-sm outline-none" placeholder="YYYY-MM-DD" value={value} onChange={(event) => onChange(event.target.value)} /><Calendar className="h-4 w-4 text-slate-400" /></div></label>; }
+function DateField({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) { return <label className="block"><span className="text-xs font-semibold">{label}</span><input className="mt-2 h-10 w-full rounded-lg border border-slate-200 bg-transparent px-3 text-sm outline-none focus:border-blue-500" type="date" value={value} onInput={(event) => onChange(event.currentTarget.value)} onChange={(event) => onChange(event.target.value)} /></label>; }
