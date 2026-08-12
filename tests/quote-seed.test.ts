@@ -95,4 +95,5 @@ test("prints both parties side by side without automatic item group labels", () 
   assert.match(styles, /main\s*\{[\s\S]*padding:\s*0 !important/);
   assert.match(styles, /print-color-adjust:\s*exact/);
   assert.match(styles, /\.quote-items-table/);
+  assert.match(styles, /height:\s*288mm/);
 });
