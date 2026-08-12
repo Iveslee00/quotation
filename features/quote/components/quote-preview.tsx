@@ -20,7 +20,7 @@ export function QuotePreview({ quote }: QuotePreviewProps) {
 
     <section className="ml-auto w-full max-w-xs space-y-2 border-b border-slate-200 pb-5 text-sm"><TotalRow label="小計" value={formatCurrency(totals.taxableSubtotal)} /><TotalRow label={`營業稅 (${Math.round(quote.taxRate * 100)}%)`} value={formatCurrency(totals.tax)} /><div className="flex items-center justify-between border-t border-slate-300 pt-3 text-lg font-black text-blue-600"><span>總計</span><span>{formatCurrency(totals.total)}</span></div></section>
 
-    {quote.paymentTerms ? <section className="border-b border-slate-200 py-5"><h2 className="text-xs font-black text-slate-500">付款條件</h2><p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-slate-700">{quote.paymentTerms}</p></section> : null}
+    {quote.paymentTerms ? <section className="border-b border-slate-200 py-5"><h2 className="text-xs font-black text-slate-500">備註</h2><p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-slate-700">{quote.paymentTerms}</p></section> : null}
     <section className="pt-5"><p className="mb-3 text-xs text-slate-500">雙方確認上述報價內容，簽署後視為正式合作依據。</p><div className="grid grid-cols-2 gap-4"><ConfirmationBlock title="委託方確認" company={quote.customer.company} representative={quote.customer.contact} /><ConfirmationBlock title="承接方確認" company={quote.company.name} representative={quote.company.contactName} /></div></section>
   </Card></div></div>;
 }

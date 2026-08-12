@@ -91,7 +91,7 @@ export function QuoteBuilder({ quote, onChange }: QuoteBuilderProps) {
         </section>
 
         <section className="border-t border-slate-200 pt-6">
-          <SectionTitle title="付款條件" description="例如訂金比例、付款節點或匯款資訊。" />
+          <SectionTitle title="備註" description="例如付款方式、交付說明或其他補充事項。" />
           <textarea className="mt-3 min-h-24 w-full resize-none rounded-xl border border-slate-200 p-3 text-sm leading-6 outline-none focus:border-blue-500" placeholder="例如：訂金 30%，驗收後支付尾款 70%" value={quote.paymentTerms} onChange={(event) => updateQuote({ paymentTerms: event.target.value })} />
         </section>
       </div>
