@@ -1,5 +1,3 @@
-import { Download } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { formatCurrency } from "@/lib/utils/currency";
 import type { CompanyProfile, Customer, Quote } from "@/types/quote";
@@ -11,7 +9,7 @@ export function QuotePreview({ quote }: QuotePreviewProps) {
   const totals = calculateQuoteTotals(quote.items, quote.taxRate);
   const groupedItems = groupItemsBySection(quote.items);
 
-  return <div className="space-y-3"><div className="flex items-center justify-between"><Button variant="secondary" className="gap-2" onClick={() => globalThis.print()}><Download className="h-4 w-4" />下載／列印 PDF</Button><p className="text-xs text-slate-500">A4 直式</p></div><div className="quote-document-stage"><Card id="quote-document" className="overflow-hidden p-7">
+  return <div className="space-y-3"><div className="quote-preview-toolbar flex justify-end"><p className="text-xs text-slate-500">A4 直式</p></div><div className="quote-document-stage"><Card id="quote-document" className="overflow-hidden p-7">
     <header className="border-b-2 border-slate-900 pb-5 text-center"><p className="text-[28px] font-black tracking-[0.45em]">報價單</p>{quote.quoteNumber ? <p className="mt-2 text-xs tracking-[0.18em] text-slate-500">報價編號　{quote.quoteNumber}</p> : null}</header>
 
     <section className="grid gap-5 border-b border-slate-200 py-5 md:grid-cols-2"><PartyBlock title="委託方" party={quote.customer} companyName={quote.customer.company} representative={quote.customer.contact} /><PartyBlock title="承接方" party={quote.company} companyName={quote.company.name} representative={quote.company.contactName} /></section>
@@ -24,7 +22,7 @@ export function QuotePreview({ quote }: QuotePreviewProps) {
     <section className="ml-auto w-full max-w-xs space-y-2 border-b border-slate-200 pb-5 text-sm"><TotalRow label="小計" value={formatCurrency(totals.taxableSubtotal)} /><TotalRow label={`營業稅 (${Math.round(quote.taxRate * 100)}%)`} value={formatCurrency(totals.tax)} /><div className="flex items-center justify-between border-t border-slate-300 pt-3 text-lg font-black text-blue-600"><span>總計</span><span>{formatCurrency(totals.total)}</span></div></section>
 
     {quote.paymentTerms ? <section className="border-b border-slate-200 py-5"><h2 className="text-xs font-black text-slate-500">付款條件</h2><p className="mt-2 whitespace-pre-wrap text-xs leading-5 text-slate-700">{quote.paymentTerms}</p></section> : null}
-    <section className="pt-5"><p className="mb-3 text-xs text-slate-500">雙方確認上述報價內容，簽署後視為正式合作依據。</p><div className="grid gap-4 md:grid-cols-2"><ConfirmationBlock title="委託方確認" company={quote.customer.company} representative={quote.customer.contact} /><ConfirmationBlock title="承接方確認" company={quote.company.name} representative={quote.company.contactName} /></div></section>
+    <section className="pt-5"><p className="mb-3 text-xs text-slate-500">雙方確認上述報價內容，簽署後視為正式合作依據。</p><div className="grid grid-cols-2 gap-4"><ConfirmationBlock title="委託方確認" company={quote.customer.company} representative={quote.customer.contact} /><ConfirmationBlock title="承接方確認" company={quote.company.name} representative={quote.company.contactName} /></div></section>
   </Card></div></div>;
 }
 

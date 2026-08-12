@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RotateCcw, Save } from "lucide-react";
+import { Download, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Quote } from "@/types/quote";
 import { createEmptyQuote } from "../data/sample-quote";
@@ -20,10 +20,6 @@ export function QuoteApp() {
     }
   }, []);
 
-  const saveQuote = () => {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(quote));
-  };
-
   const resetQuote = () => {
     setQuote(createEmptyQuote());
     window.localStorage.removeItem(STORAGE_KEY);
@@ -32,7 +28,7 @@ export function QuoteApp() {
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[1440px]">
-        <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <header className="app-header mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-black tracking-tight">QuoteFlow</h1>
             <p className="mt-1 text-sm text-slate-500">個人用報價單工具：編輯、預覽、列印成 PDF。</p>
@@ -42,16 +38,16 @@ export function QuoteApp() {
               <RotateCcw className="h-4 w-4" />
               重設
             </Button>
-            <Button className="gap-2" type="button" onClick={saveQuote}>
-              <Save className="h-4 w-4" />
-              儲存
+            <Button className="gap-2" type="button" onClick={() => globalThis.print()}>
+              <Download className="h-4 w-4" />
+              下載／列印 PDF
             </Button>
           </div>
         </header>
 
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,0.95fr)_minmax(560px,1.05fr)]">
-          <QuoteBuilder quote={quote} onChange={setQuote} />
-          <QuotePreview quote={quote} />
+        <div className="quote-workspace grid gap-4 xl:grid-cols-[minmax(0,0.95fr)_minmax(560px,1.05fr)]">
+          <div className="quote-builder-panel"><QuoteBuilder quote={quote} onChange={setQuote} /></div>
+          <div className="quote-preview-panel"><QuotePreview quote={quote} /></div>
         </div>
       </div>
     </main>

@@ -70,3 +70,16 @@ test("uses native date controls and fits the A4 preview within its available wid
   assert.match(styles, /container-type:\s*inline-size/);
   assert.match(styles, /100cqw/);
 });
+
+test("uses print as the primary action and prints only the one-page quote document", () => {
+  const app = readFileSync("features/quote/components/quote-app.tsx", "utf8");
+  const preview = readFileSync("features/quote/components/quote-preview.tsx", "utf8");
+  const styles = readFileSync("app/globals.css", "utf8");
+
+  assert.doesNotMatch(app, />\s*儲存\s*</);
+  assert.match(app, /下載／列印 PDF/);
+  assert.match(app, /quote-builder-panel/);
+  assert.match(preview, /grid grid-cols-2 gap-4"><ConfirmationBlock/);
+  assert.match(styles, /\.app-header,\s*\.quote-builder-panel,\s*\.quote-preview-toolbar/);
+  assert.match(styles, /\.quote-workspace/);
+});

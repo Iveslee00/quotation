@@ -58,10 +58,27 @@ textarea {
   body {
     width: 210mm;
     height: 297mm;
+    overflow: hidden;
   }
 
   body * {
     visibility: hidden;
+  }
+
+  .app-header,
+  .quote-builder-panel,
+  .quote-preview-toolbar {
+    display: none !important;
+  }
+
+  main,
+  .quote-workspace,
+  .quote-preview-panel,
+  .quote-document-stage {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
   }
 
   #quote-document,
@@ -70,11 +87,10 @@ textarea {
   }
 
   #quote-document {
-    position: absolute;
-    top: 0;
-    left: 0;
+    position: static;
     width: 210mm;
     min-height: 297mm;
+    margin: 0;
     box-shadow: none;
     border: 0;
   }
