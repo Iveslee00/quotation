@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createEmptyQuote } from "../features/quote/data/sample-quote";
+import { mapCompanyFormPatch } from "../features/quote/lib/company-form";
 
 test("creates an empty quote safe for public visitors", () => {
   const quote = createEmptyQuote();
@@ -17,10 +18,10 @@ test("creates an empty quote safe for public visitors", () => {
   assert.equal(quote.paymentTerms, "");
 });
 
-test("uses only a centered quote title when no company profile editor exists", () => {
+test("uses only a centered quote title without hard-coded company information", () => {
   const preview = readFileSync("features/quote/components/quote-preview.tsx", "utf8");
 
-  assert.match(preview, /justify-center/);
+  assert.match(preview, /text-center/);
   assert.match(preview, />報價單<\/p>/);
   assert.doesNotMatch(preview, /公司名稱/);
   assert.doesNotMatch(preview, /統一編號：\$\{quote\.company\.taxId\}/);
@@ -30,13 +31,32 @@ test("shows Chinese guidance in the editor and Chinese labels in the quotation",
   const builder = readFileSync("features/quote/components/quote-builder.tsx", "utf8");
   const preview = readFileSync("features/quote/components/quote-preview.tsx", "utf8");
 
-  assert.match(builder, /請輸入客戶公司名稱/);
-  assert.match(builder, /請輸入客戶聯絡人姓名或部門/);
-  assert.match(builder, /請輸入客戶地址/);
-  assert.match(preview, /title="客戶資訊"/);
+  assert.match(builder, /請輸入委託方公司名稱/);
+  assert.match(builder, /請輸入委託方聯絡人姓名或部門/);
+  assert.match(builder, /請輸入地址/);
+  assert.match(preview, /title="委託方"/);
   assert.match(preview, /label="報價日期"/);
   assert.match(preview, /label="有效期限"/);
   assert.match(preview, /label="專案名稱"/);
   assert.doesNotMatch(preview, /title="To"/);
   assert.doesNotMatch(preview, /label="Issue Date"/);
+});
+
+test("includes editable client and contractor sections with bilateral confirmation", () => {
+  const builder = readFileSync("features/quote/components/quote-builder.tsx", "utf8");
+  const preview = readFileSync("features/quote/components/quote-preview.tsx", "utf8");
+
+  assert.match(builder, /title="委託方資訊"/);
+  assert.match(builder, /title="承接方資訊"/);
+  assert.match(builder, /請輸入承接方公司或工作室名稱/);
+  assert.match(builder, /請輸入承接方負責人姓名/);
+  assert.match(preview, /title="委託方"/);
+  assert.match(preview, /title="承接方"/);
+  assert.match(preview, /委託方確認/);
+  assert.match(preview, /承接方確認/);
+});
+
+test("preserves contractor company data when a different contractor field changes", () => {
+  assert.deepEqual(mapCompanyFormPatch({ contact: "李昱汎" }), { contactName: "李昱汎" });
+  assert.deepEqual(mapCompanyFormPatch({ company: "WeSpark Studio" }), { name: "WeSpark Studio" });
 });

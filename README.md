@@ -12,8 +12,8 @@
 
 - Next.js App Router + TypeScript project scaffold
 - 單頁個人用工具
-- Quote builder form，可編輯報價標題、客戶、日期、項目、付款條件
-- Live PDF-like quotation preview
+- 正式雙方報價表單：委託方、承接方、專案資料、項目與付款條件
+- A4 正式報價單預覽，含雙方確認與簽名區
 - 瀏覽器 localStorage 儲存（每個瀏覽器各自保存，不會上傳）
 - 瀏覽器列印 / 另存 PDF
 - 預覽與列印固定 A4 直式格式
