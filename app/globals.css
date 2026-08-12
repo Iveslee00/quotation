@@ -71,6 +71,14 @@ textarea {
     display: none !important;
   }
 
+  main {
+    width: 210mm !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
   main,
   .quote-workspace,
   .quote-preview-panel,
@@ -89,9 +97,27 @@ textarea {
   #quote-document {
     position: static;
     width: 210mm;
-    min-height: 297mm;
+    height: 297mm;
+    min-height: 0;
     margin: 0;
+    overflow: hidden;
     box-shadow: none;
     border: 0;
+    break-after: avoid-page;
+    page-break-after: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .quote-items-table {
+    width: 100%;
+    max-width: 100%;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .quote-items-table__header {
+    background: #020617 !important;
+    color: #ffffff !important;
   }
 }

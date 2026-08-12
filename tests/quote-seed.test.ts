@@ -83,3 +83,16 @@ test("uses print as the primary action and prints only the one-page quote docume
   assert.match(styles, /\.app-header,\s*\.quote-builder-panel,\s*\.quote-preview-toolbar/);
   assert.match(styles, /\.quote-workspace/);
 });
+
+test("prints both parties side by side without automatic item group labels", () => {
+  const preview = readFileSync("features/quote/components/quote-preview.tsx", "utf8");
+  const styles = readFileSync("app/globals.css", "utf8");
+
+  assert.match(preview, /grid grid-cols-2 gap-5 border-b/);
+  assert.doesNotMatch(preview, /groupItemsBySection/);
+  assert.doesNotMatch(preview, /其他項目/);
+  assert.match(preview, /quote-items-table/);
+  assert.match(styles, /main\s*\{[\s\S]*padding:\s*0 !important/);
+  assert.match(styles, /print-color-adjust:\s*exact/);
+  assert.match(styles, /\.quote-items-table/);
+});
