@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, RotateCcw } from "lucide-react";
+import { Download, RotateCcw, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Quote } from "@/types/quote";
 import { createEmptyQuote } from "../data/sample-quote";
@@ -12,17 +12,41 @@ const STORAGE_KEY = "quoteflow-personal-quote";
 
 export function QuoteApp() {
   const [quote, setQuote] = useState<Quote>(createEmptyQuote);
+  const [storageMessage, setStorageMessage] = useState("");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      setQuote(JSON.parse(saved) as Quote);
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as Quote;
+        if (!parsed || !Array.isArray(parsed.items) || !parsed.company || !parsed.customer) {
+          throw new Error("Invalid saved quote");
+        }
+        setQuote(parsed);
+        setStorageMessage("已載入上次儲存的報價單");
+      }
+    } catch {
+      setStorageMessage("無法載入瀏覽器資料，請重新填寫並儲存。");
     }
   }, []);
 
+  const saveQuote = () => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(quote));
+      setStorageMessage("已儲存至此瀏覽器，下次開啟會自動載入。");
+    } catch {
+      setStorageMessage("儲存失敗，請確認瀏覽器允許網站儲存資料。");
+    }
+  };
+
   const resetQuote = () => {
     setQuote(createEmptyQuote());
-    window.localStorage.removeItem(STORAGE_KEY);
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+      setStorageMessage("已清空報價單與瀏覽器儲存資料。");
+    } catch {
+      setStorageMessage("畫面已清空，但無法移除瀏覽器儲存資料。");
+    }
   };
 
   return (
@@ -32,11 +56,16 @@ export function QuoteApp() {
           <div>
             <h1 className="text-3xl font-black tracking-tight">QuoteFlow</h1>
             <p className="mt-1 text-sm text-slate-500">個人用報價單工具：編輯、預覽、列印成 PDF。</p>
+            <p className="mt-1 text-xs text-slate-500" role="status">{storageMessage || "儲存資料只保留在目前瀏覽器，不會上傳。"}</p>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button variant="secondary" className="gap-2" type="button" onClick={resetQuote}>
               <RotateCcw className="h-4 w-4" />
               重設
+            </Button>
+            <Button variant="secondary" className="gap-2" type="button" onClick={saveQuote}>
+              <Save className="h-4 w-4" />
+              儲存至瀏覽器
             </Button>
             <Button className="gap-2" type="button" onClick={() => globalThis.print()}>
               <Download className="h-4 w-4" />
