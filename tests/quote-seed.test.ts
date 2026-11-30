@@ -3,6 +3,14 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createEmptyQuote } from "../features/quote/data/sample-quote";
 import { mapCompanyFormPatch } from "../features/quote/lib/company-form";
+import { getPrintScale } from "../features/quote/lib/print-quote";
+
+test("fits tall quotes without enlarging short quotes", () => {
+  assert.equal(getPrintScale(600), 1);
+  assert.equal(getPrintScale(0), 1);
+  assert.ok(getPrintScale(2400) < 0.5);
+  assert.ok(2400 * getPrintScale(2400) <= (287 / 25.4) * 96);
+});
 
 test("creates an empty quote safe for public visitors", () => {
   const quote = createEmptyQuote();
@@ -95,5 +103,5 @@ test("prints both parties side by side without automatic item group labels", () 
   assert.match(styles, /main\s*\{[\s\S]*padding:\s*0 !important/);
   assert.match(styles, /print-color-adjust:\s*exact/);
   assert.match(styles, /\.quote-items-table/);
-  assert.match(styles, /height:\s*288mm/);
+  assert.doesNotMatch(styles, /height:\s*288mm/);
 });
