@@ -77,7 +77,7 @@ test("uses print as the primary action and prints only the quote document", () =
   const styles = readFileSync("app/globals.css", "utf8");
 
   assert.doesNotMatch(app, />\s*儲存\s*</);
-  assert.match(app, /下載／列印 PDF/);
+  assert.match(app, /下載 PDF/);
   assert.match(app, /quote-builder-panel/);
   assert.match(preview, /grid grid-cols-2 gap-4"><ConfirmationBlock/);
   assert.match(styles, /\.app-header,\s*\.quote-builder-panel,\s*\.quote-preview-toolbar/);

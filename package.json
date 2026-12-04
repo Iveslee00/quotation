@@ -8,9 +8,10 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test tests/quote-seed.test.ts"
+    "test": "node --import tsx --test tests/quote-seed.test.ts tests/pdf-export.test.tsx"
   },
   "dependencies": {
+    "@react-pdf/renderer": "^4.9.2",
     "clsx": "^2.1.1",
     "lucide-react": "^0.468.0",
     "next": "^15.1.0",

@@ -13,6 +13,22 @@ const STORAGE_KEY = "quoteflow-personal-quote";
 export function QuoteApp() {
   const [quote, setQuote] = useState<Quote>(createEmptyQuote);
   const [storageMessage, setStorageMessage] = useState("");
+  const [exporting, setExporting] = useState(false);
+  const [exportMessage, setExportMessage] = useState("");
+
+  const exportPdf = async () => {
+    setExporting(true);
+    setExportMessage("");
+    try {
+      const { downloadQuote } = await import("../lib/download-quote");
+      await downloadQuote(quote);
+      setExportMessage("PDF 已產生，請至瀏覽器下載項目查看。");
+    } catch {
+      setExportMessage("PDF 產生失敗，請稍後重試；目前填寫內容仍保留。");
+    } finally {
+      setExporting(false);
+    }
+  };
 
 
   useEffect(() => {
@@ -56,7 +72,8 @@ export function QuoteApp() {
         <header className="app-header mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-black tracking-tight">QuoteFlow</h1>
-            <p className="mt-1 text-sm text-slate-500">個人用報價單工具：編輯、預覽、列印成 PDF。</p>
+            <p className="mt-1 text-sm text-slate-500">個人用報價單工具：編輯、預覽、下載 PDF。</p>
+            {exportMessage ? <p className="mt-1 text-xs text-slate-500" role="status">{exportMessage}</p> : null}
             <p className="mt-1 text-xs text-slate-500" role="status">{storageMessage || "儲存資料只保留在目前瀏覽器，不會上傳。"}</p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -68,9 +85,9 @@ export function QuoteApp() {
               <Save className="h-4 w-4" />
               儲存至瀏覽器
             </Button>
-            <Button className="gap-2" type="button" onClick={() => globalThis.print()}>
+            <Button className="gap-2" type="button" onClick={exportPdf} disabled={exporting}>
               <Download className="h-4 w-4" />
-              下載／列印 PDF
+              {exporting ? "PDF 產生中…" : "下載 PDF"}
             </Button>
           </div>
         </header>
