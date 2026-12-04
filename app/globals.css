@@ -51,7 +51,7 @@ textarea {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 10mm;
+    margin: 15mm;
   }
 
   html,
@@ -123,6 +123,7 @@ textarea {
   }
 
   .quote-items-table > div,
+  #quote-document > section.ml-auto,
   #quote-document > section:last-child {
     break-inside: avoid;
     page-break-inside: avoid;
