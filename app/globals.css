@@ -51,12 +51,12 @@ textarea {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 0;
+    margin: 10mm;
   }
 
   html,
   body {
-    width: 210mm;
+    width: auto;
     height: auto;
     overflow: visible;
   }
@@ -72,7 +72,7 @@ textarea {
   }
 
   main {
-    width: 210mm !important;
+    width: 100% !important;
     min-height: 0 !important;
     height: auto !important;
     margin: 0 !important;
@@ -96,23 +96,21 @@ textarea {
 
   #quote-document {
     position: static;
-    width: 210mm;
+    width: 100%;
     height: auto;
     min-height: 0;
     margin: 0;
     overflow: visible;
-    zoom: var(--quote-print-scale, 1);
+    padding: 0;
+    zoom: 1;
     box-shadow: none;
     border: 0;
-    break-after: avoid-page;
-    page-break-after: avoid;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
   .quote-document-stage {
-    display: flex !important;
-    justify-content: center;
+    display: block !important;
     margin: 0 !important;
     container-type: normal;
   }
@@ -120,8 +118,24 @@ textarea {
   .quote-items-table {
     width: 100%;
     max-width: 100%;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .quote-items-table > div,
+  #quote-document > section:last-child {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  #quote-document p {
+    overflow-wrap: anywhere;
+    orphans: 2;
+    widows: 2;
+  }
+
+  #quote-document h2 {
+    break-after: avoid;
   }
 
   .quote-items-table__header {

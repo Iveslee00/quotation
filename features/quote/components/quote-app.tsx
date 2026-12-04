@@ -7,7 +7,6 @@ import type { Quote } from "@/types/quote";
 import { createEmptyQuote } from "../data/sample-quote";
 import { QuoteBuilder } from "./quote-builder";
 import { QuotePreview } from "./quote-preview";
-import { fitQuoteForPrint } from "../lib/print-quote";
 
 const STORAGE_KEY = "quoteflow-personal-quote";
 
@@ -15,10 +14,6 @@ export function QuoteApp() {
   const [quote, setQuote] = useState<Quote>(createEmptyQuote);
   const [storageMessage, setStorageMessage] = useState("");
 
-  useEffect(() => {
-    window.addEventListener("beforeprint", fitQuoteForPrint);
-    return () => window.removeEventListener("beforeprint", fitQuoteForPrint);
-  }, []);
 
   useEffect(() => {
     try {

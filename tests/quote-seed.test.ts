@@ -3,14 +3,6 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createEmptyQuote } from "../features/quote/data/sample-quote";
 import { mapCompanyFormPatch } from "../features/quote/lib/company-form";
-import { getPrintScale } from "../features/quote/lib/print-quote";
-
-test("fits tall quotes without enlarging short quotes", () => {
-  assert.equal(getPrintScale(600), 1);
-  assert.equal(getPrintScale(0), 1);
-  assert.ok(getPrintScale(2400) < 0.5);
-  assert.ok(2400 * getPrintScale(2400) <= (287 / 25.4) * 96);
-});
 
 test("creates an empty quote safe for public visitors", () => {
   const quote = createEmptyQuote();
@@ -79,7 +71,7 @@ test("uses native date controls and fits the A4 preview within its available wid
   assert.match(styles, /100cqw/);
 });
 
-test("uses print as the primary action and prints only the one-page quote document", () => {
+test("uses print as the primary action and prints only the quote document", () => {
   const app = readFileSync("features/quote/components/quote-app.tsx", "utf8");
   const preview = readFileSync("features/quote/components/quote-preview.tsx", "utf8");
   const styles = readFileSync("app/globals.css", "utf8");
